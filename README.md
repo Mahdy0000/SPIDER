@@ -77,7 +77,7 @@ python -m spider web http://localhost:3000 --no-probe                   # passiv
 - **Checks** (each maps to OWASP 2021 and CWE): missing CSP/clickjacking/nosniff/Referrer-Policy/HSTS headers, version disclosure, cookie flags, forms (password over GET or HTTP, POST without CSRF-looking token), verbose error pages, directory listing, sensitive HTML comments, mixed content, a short fixed list of well-known exposed files (`/.git/HEAD`, `/.env`, ...), CORS misconfiguration, and unescaped reflection of a harmless marker in existing query parameters.
 - **Agent loop (`--agent`):** a ReAct-style loop in which the local model picks pages to `fetch` or `reflect` (the only two tools; both go through the allowlist), then proposes findings. A finding is dropped unless it cites evidence and a page the agent actually fetched.
 
-
+## Limitations
 
 - Findings are LLM output. They can be wrong or miss real bugs. Treat them as leads to verify, not a verdict.
 - Quality depends on the model. Small models (0.5B-3B) run anywhere but give weaker results (wrong line numbers, vague findings). For better reviews try a bigger model, e.g. `--model dolphin3` (Llama 3.1 8B) or a 7B+ coder model. The default is an uncensored Llama 3.2 3B community build, or your fine-tuned `spider-reviewer` when it is installed in Ollama; it is only a model choice, the tool still only does defensive review.
